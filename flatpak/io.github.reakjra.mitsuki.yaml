@@ -73,7 +73,7 @@ modules:
       - cargo-sources.json
       - type: git
         url: https://github.com/mitsuki-launcher/mitsuki.git
-        tag: "v0.27.1"
+        tag: "v0.28.0"
 
   - name: bundle-setup
     buildsystem: simple

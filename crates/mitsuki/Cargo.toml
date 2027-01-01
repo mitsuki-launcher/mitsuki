@@ -1,6 +1,6 @@
 [package]
 name = "mitsuki"
-version = "0.27.1"
+version = "0.28.0"
 description = "Qt/QML based wine apps launcher for Linux"
 license = "GPL-3.0-or-later"
 edition = "2024"

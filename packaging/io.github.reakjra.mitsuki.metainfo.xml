@@ -27,6 +27,29 @@
     </p>
   </description>
   <releases>
+    <release version="0.28.0" date="2027-01-01">
+      <description>
+        <ul>
+          <li>Added: console mode: power menu, switch to desktop cmd, showcase background, tiles carousel, user avatar</li>
+          <li>Added: showcase: art position and zoom + game settings button</li>
+          <li>Added: right stick scrolling</li>
+          <li>Added: OptiScaler toggle</li>
+          <li>Added: Map Game Disk as Drive toggle</li>
+          <li>Added: Amazon update check on launch toggle</li>
+          <li>Added: font weight setting</li>
+          <li>Added: gamescope sizes in the Defaults page</li>
+          <li>Changed: App rename~</li>
+          <li>Changed: faster gacha updates, unpacking and hashing</li>
+          <li>Changed: BattlEye, EasyAntiCheat and prevent sleep on by default</li>
+          <li>Changed: Defaults page reordered</li>
+          <li>Changed: restyled gacha install dialog</li>
+          <li>Changed: accent and contrast defaults</li>
+          <li>Removed: Esync and Fsync toggles (always on now)</li>
+          <li>Fixed: detection of an already running wineserver</li>
+          <li>Fixed: full-size dialogs animation</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.27.1" date="2026-12-26">
       <description>
         <ul>

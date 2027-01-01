@@ -13,6 +13,32 @@ Changed:
 Removed:
 - removed 45% of the working code.
 
+## 0.28.0
+Added
+- console mode: power menu, switch to desktop cmd, showcase background, tiles carousel, user avatar
+- showcase: art position and zoom + game settings button
+- right stick scrolling
+- OptiScaler toggle
+- Map Game Disk as Drive toggle
+- Amazon update check on launch toggle
+- font weight setting
+- gamescope sizes in the Defaults page
+
+Changed
+- App rename~
+- faster gacha updates, unpacking and hashing
+- BattlEye, EasyAntiCheat and prevent sleep on by default
+- Defaults page reordered
+- restyled gacha install dialog
+- accent and contrast defaults
+
+Removed
+- Esync and Fsync toggles (always on now)
+
+Fixes
+- detection of an already running wineserver
+- full-size dialogs animation
+
 ## 0.27.1
 
 Added:

@@ -1,6 +1,6 @@
 [package]
 name = "mitsuki-core"
-version = "0.27.1"
+version = "0.28.0"
 description = "Core library for mitsuki — wine apps launcher logic"
 license = "GPL-3.0-or-later"
 edition = "2024"

@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           mitsuki
-Version:        0.27.1
+Version:        0.28.0
 Release:        1%{?dist}
 Summary:        Qt/QML based wine apps launcher for Linux
 
@@ -58,6 +58,25 @@ install -Dm0644 packaging/io.github.reakjra.mitsuki.metainfo.xml %{buildroot}%{_
 %{_datadir}/metainfo/io.github.reakjra.mitsuki.metainfo.xml
 
 %changelog
+* Fri Jan 01 2027 reakjra <reakjra@proton.me> - 0.28.0-1
+- Added: console mode: power menu, switch to desktop cmd, showcase background, tiles carousel, user avatar
+- Added: showcase: art position and zoom + game settings button
+- Added: right stick scrolling
+- Added: OptiScaler toggle
+- Added: Map Game Disk as Drive toggle
+- Added: Amazon update check on launch toggle
+- Added: font weight setting
+- Added: gamescope sizes in the Defaults page
+- Changed: App rename~
+- Changed: faster gacha updates, unpacking and hashing
+- Changed: BattlEye, EasyAntiCheat and prevent sleep on by default
+- Changed: Defaults page reordered
+- Changed: restyled gacha install dialog
+- Changed: accent and contrast defaults
+- Removed: Esync and Fsync toggles (always on now)
+- Fixed: detection of an already running wineserver
+- Fixed: full-size dialogs animation
+
 * Sat Dec 26 2026 reakjra <reakjra@proton.me> - 0.27.1-1
 - Added: Inline template literals (Settings -> Interface)
 - Added: Notice about Omikuji renaming to Mitsuki
