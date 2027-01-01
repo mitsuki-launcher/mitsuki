@@ -245,6 +245,18 @@ Item {
             }
 
             SettingsRow {
+                settingId: "nile_updates_on_launch"
+                label: qsTr("Check Amazon games updates on run")
+                description: qsTr("Might slowdown start times for Amazon games")
+                labelWidth: root.rowLabelWidth
+                width: parent.width
+                M3Switch {
+                    checked: appSettings ? appSettings.autoCheckNileUpdatesOnLaunch : false
+                    onToggled: (val) => appSettings.applyAutoCheckNileUpdatesOnLaunch(val)
+                }
+            }
+
+            SettingsRow {
                 settingId: "updates_on_app_launch"
                 label: qsTr("Check for updates on app launch")
                 description: qsTr("Queues updates in the downloads page on startup")

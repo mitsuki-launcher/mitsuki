@@ -240,6 +240,7 @@ fn main() {
         .prop_at("double_click_launches", kushi::Kind::Bool, "behavior.double_click_launches")
         .prop_at("auto_check_epic_updates_on_launch", kushi::Kind::Bool, "behavior.auto_check_epic_updates_on_launch")
         .prop_at("auto_check_gog_updates_on_launch", kushi::Kind::Bool, "behavior.auto_check_gog_updates_on_launch")
+        .prop_at("auto_check_nile_updates_on_launch", kushi::Kind::Bool, "behavior.auto_check_nile_updates_on_launch")
         .prop_at("auto_check_updates_on_boot", kushi::Kind::Bool, "behavior.auto_check_updates_on_boot")
         .prop_at("auto_queue_predownloads_on_boot", kushi::Kind::Bool, "behavior.auto_queue_predownloads_on_boot")
         .prop_at("show_tray_icon", kushi::Kind::Bool, "behavior.show_tray_icon")

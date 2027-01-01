@@ -55,6 +55,7 @@ pub fn pre_launch_check(game: &Game) -> Option<UpdateNotification> {
         }
         SourceKind::Epic if behavior().auto_check_epic_updates_on_launch => find_update(game),
         SourceKind::Gog if behavior().auto_check_gog_updates_on_launch => find_update(game),
+        SourceKind::Nile if behavior().auto_check_nile_updates_on_launch => find_update(game),
         _ => None,
     }
 }
