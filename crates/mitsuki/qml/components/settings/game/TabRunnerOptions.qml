@@ -55,14 +55,14 @@ Item {
 
         function builtinNote() {
             if (picker.layerState === "present_on_create")
-                return qsTr("A new prefix will be created here at launch with %1, because it is set to auto-install under Components.").arg(picker.layerName)
+                return qsTr("The new prefix will come with %1").arg(picker.layerName)
             if (picker.layerState === "absent_on_create")
-                return qsTr("A new prefix will be created here at launch without %1, because it isn't set to auto-install under Components. Pick a version, or turn auto-install on.").arg(picker.layerName)
+                return qsTr("The new prefix won't have %1. Pick a version or turn on auto-install in Components").arg(picker.layerName)
             if (picker.layerState === "absent")
-                return qsTr("This prefix has no %1 of its own, so Built-in has nothing to use. Pick a version, or install one under Components.").arg(picker.layerName)
+                return qsTr("This prefix has no %1. Pick a version or install one in Components").arg(picker.layerName)
             return picker.isProton
-                ? qsTr("For Proton, Built-in uses the %1 bundled in the runner's files, not the prefix.").arg(picker.layerName)
-                : qsTr("For Wine, Built-in uses whatever %1 is already in the prefix.").arg(picker.layerName)
+                ? qsTr("Uses the %1 that ships with the runner").arg(picker.layerName)
+                : qsTr("Uses the %1 installed in the prefix").arg(picker.layerName)
         }
 
         M3Dropdown {
@@ -176,7 +176,7 @@ Item {
                 id: layersSection
                 label: qsTr("Translation Layers")
                 icon: "layers"
-                hint: qsTr("A layer that is off is actively disabled, so the game falls back to Wine's own Direct3D even on Proton.")
+                hint: qsTr("Turning a layer off makes the game use Wine's own Direct3D")
                 width: parent.width
 
                 GridLayout {
@@ -243,8 +243,8 @@ Item {
                     icon: "warning"
                     tone: Theme.error
                     text: root.protonPatchState === "foreign"
-                        ? qsTr("The Proton build this game uses already carries its own user_settings.py, so Mitsuki leaves it alone and these toggles and versions will not apply. See Translation Layers in the Usage Guide.")
-                        : qsTr("The Proton build this game uses does not expose the hook Mitsuki needs, so these toggles and versions will not apply. See Translation Layers in the Usage Guide.")
+                        ? qsTr("This Proton has its own user_settings.py so these settings won't apply. See Translation Layers in the Usage Guide")
+                        : qsTr("These settings don't work with this Proton. See Translation Layers in the Usage Guide")
                 }
             }
 
