@@ -161,8 +161,8 @@ impl Default for WineConfig {
             dxvk_nvapi_version: dll_packs::BUILTIN.into(),
             fsr: false,
             optiscaler: false,
-            battleye: false,
-            easyanticheat: false,
+            battleye: true,
+            easyanticheat: true,
             dpi_scaling: false,
             dpi: 96,
             dll_overrides: IndexMap::new(),
@@ -273,7 +273,7 @@ pub struct GamescopeConfig {
     pub fsr_sharpness: u32,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct SystemConfig {
     pub gamemode: bool,
@@ -281,4 +281,16 @@ pub struct SystemConfig {
     pub pulse_latency: bool,
     pub cpu_limit: u32,
     pub discord_rpc: bool,
+}
+
+impl Default for SystemConfig {
+    fn default() -> Self {
+        Self {
+            gamemode: false,
+            prevent_sleep: true,
+            pulse_latency: false,
+            cpu_limit: 0,
+            discord_rpc: false,
+        }
+    }
 }
