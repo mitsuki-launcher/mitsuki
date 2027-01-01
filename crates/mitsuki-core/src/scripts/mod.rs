@@ -13,7 +13,8 @@ pub const BUILTIN_VARS: &[&str] = &["prefix", "cache", "home"];
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Script {
-    pub script: ScriptMeta,
+    #[serde(rename = "script")]
+    pub meta: ScriptMeta,
     #[serde(default, rename = "input")]
     pub inputs: Vec<Input>,
     #[serde(default, rename = "step")]
@@ -199,7 +200,7 @@ impl Script {
     }
 
     fn validate(&self) -> Result<()> {
-        if self.script.name.trim().is_empty() {
+        if self.meta.name.trim().is_empty() {
             bail!("script.name is empty");
         }
         for game in &self.games {
@@ -374,7 +375,7 @@ pub struct ScriptEntry {
 
 impl ScriptEntry {
     pub fn icon_path(&self) -> Option<PathBuf> {
-        let icon = &self.script.script.icon;
+        let icon = &self.script.meta.icon;
         (!icon.is_empty()).then(|| self.dir.join(icon))
     }
 }
@@ -424,7 +425,7 @@ pub fn list_installed() -> Vec<ScriptEntry> {
             }
         }
     }
-    out.sort_by(|a, b| a.script.script.name.to_lowercase().cmp(&b.script.script.name.to_lowercase()));
+    out.sort_by_key(|entry| entry.script.meta.name.to_lowercase());
     out
 }
 

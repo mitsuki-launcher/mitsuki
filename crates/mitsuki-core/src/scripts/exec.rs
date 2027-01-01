@@ -43,7 +43,7 @@ pub fn execute<F: FnMut(&str)>(
 
     let chosen = script.games.iter().find(|g| g.when.matches(&sel));
 
-    let display_name = chosen.map_or(script.script.name.as_str(), |g| g.name.as_str());
+    let display_name = chosen.map_or(script.meta.name.as_str(), |g| g.name.as_str());
     let slug = media::slugify(display_name);
     let id = generate_id();
 
@@ -74,7 +74,7 @@ pub fn execute<F: FnMut(&str)>(
         Some(input) => vars.get(&input.id).filter(|v| !v.is_empty()).cloned(),
         None => chosen.filter(|g| !g.wine_version.is_empty()).map(|g| g.wine_version.clone()),
     };
-    let tool_game = Game::new(script.script.name.clone(), PathBuf::new())
+    let tool_game = Game::new(script.meta.name.clone(), PathBuf::new())
         .with_prefix(prefix.to_string_lossy())
         .with_runner_version(wine_version.clone().unwrap_or_default());
 

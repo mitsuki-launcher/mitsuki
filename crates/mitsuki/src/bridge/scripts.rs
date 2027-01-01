@@ -98,10 +98,10 @@ fn detail_json(script: &core_scripts::Script, toml_text: &str) -> serde_json::Va
         })
         .collect();
     serde_json::json!({
-        "name": script.script.name,
-        "description": script.script.description,
-        "author": script.script.author,
-        "note": script.script.note,
+        "name": script.meta.name,
+        "description": script.meta.description,
+        "author": script.meta.author,
+        "note": script.meta.note,
         "gameName": script.games.first().map(|g| g.name.as_str()).unwrap_or_default(),
         "isUtility": script.games.is_empty(),
         "hasShell": script.has_shell(),
@@ -125,8 +125,8 @@ impl qobject::ScriptsBridge {
                     "toml": e.toml_path.to_string_lossy(),
                     "dir": e.dir.to_string_lossy(),
                     "author": e.author,
-                    "name": e.script.script.name,
-                    "description": e.script.script.description,
+                    "name": e.script.meta.name,
+                    "description": e.script.meta.description,
                     "gameName": e.script.games.first().map(|g| g.name.as_str()).unwrap_or_default(),
                     "hasShell": e.script.has_shell(),
                     "modified": e.modified,
