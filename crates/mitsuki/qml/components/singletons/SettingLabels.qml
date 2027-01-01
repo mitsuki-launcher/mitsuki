@@ -30,8 +30,8 @@ QtObject {
         case "graphics.mangohud":                  return "MangoHUD"
         case "graphics.gpu":                       return qsTr("GPU")
         case "graphics.gamescope.enabled":         return qsTr("Enable")
-        case "graphics.gamescope.width":           return qsTr("Width")
-        case "graphics.gamescope.height":          return qsTr("Height")
+        case "graphics.gamescope.width":           return qsTr("Output Width")
+        case "graphics.gamescope.height":          return qsTr("Output Height")
         case "graphics.gamescope.game_width":      return qsTr("Game Width")
         case "graphics.gamescope.game_height":     return qsTr("Game Height")
         case "graphics.gamescope.fullscreen":      return qsTr("Fullscreen")

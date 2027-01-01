@@ -115,6 +115,27 @@ Item {
         }
     }
 
+    component DimensionField: FieldRow {
+        id: dimensionField
+        property string fieldKey: ""
+        property alias placeholder: dimensionTf.placeholder
+        settingId: fieldKey
+        width: (parent.width - parent.spacing) / 2
+
+        M3TextField {
+            id: dimensionTf
+            label: dimensionField.label
+            text: root.cfg[dimensionField.fieldKey] > 0 ? String(root.cfg[dimensionField.fieldKey]) : ""
+            width: parent.width - root.badgeSlot
+            onTextEdited: (t) => root.update(dimensionField.fieldKey, t || "0")
+        }
+
+        ResetBadge {
+            y: dimensionTf.boxCenterY - height / 2
+            fieldKey: dimensionField.fieldKey
+        }
+    }
+
     component LayerVersionRow: FieldRow {
         id: layerRow
         property string fieldKey: ""
@@ -162,31 +183,6 @@ Item {
                 icon: "sync"
                 text: qsTr("Apply to existing games")
                 onClicked: root.applyToExistingRequested()
-            }
-        }
-
-        SettingsSection {
-            label: SettingLabels.groupTitle("install")
-            icon: "download"
-            width: parent.width
-
-            FieldRow {
-                settingId: "install_dir"
-                M3FileField {
-                    id: installDirField
-                    label: SettingLabels.label("install_dir")
-                    placeholder: root.defaults && root.cfg ? root.defaults.installDir() : ""
-                    text: root.cfg["install_dir"] || ""
-                    selectFolder: true
-                    width: parent.width - root.badgeSlot
-                    gameModel: root.gameModel
-                    onTextEdited: (t) => root.update("install_dir", t)
-                    onAccepted: (p) => root.update("install_dir", p)
-                }
-                ResetBadge {
-                    y: installDirField.boxCenterY - height / 2
-                    fieldKey: "install_dir"
-                }
             }
         }
 
@@ -405,6 +401,31 @@ Item {
         }
 
         SettingsSection {
+            label: SettingLabels.groupTitle("install")
+            icon: "download"
+            width: parent.width
+
+            FieldRow {
+                settingId: "install_dir"
+                M3FileField {
+                    id: installDirField
+                    label: SettingLabels.label("install_dir")
+                    placeholder: root.defaults && root.cfg ? root.defaults.installDir() : ""
+                    text: root.cfg["install_dir"] || ""
+                    selectFolder: true
+                    width: parent.width - root.badgeSlot
+                    gameModel: root.gameModel
+                    onTextEdited: (t) => root.update("install_dir", t)
+                    onAccepted: (p) => root.update("install_dir", p)
+                }
+                ResetBadge {
+                    y: installDirField.boxCenterY - height / 2
+                    fieldKey: "install_dir"
+                }
+            }
+        }
+
+        SettingsSection {
             label: SettingLabels.groupTitle("launch")
             icon: "terminal"
             width: parent.width
@@ -428,30 +449,33 @@ Item {
         }
 
         SettingsSection {
-            label: SettingLabels.groupTitle("environment")
-            icon: "tune"
+            label: SettingLabels.groupTitle("performance")
+            icon: "speed"
             width: parent.width
-            action: SteamEnvCopyButton {
-                blocked: !root.defaults
-                envAsShell: () => root.defaults.envAsShell()
-            }
 
-            FieldRow {
-                settingId: "launch.env"
-                KeyValueTable {
-                    id: envKvt
-                    width: parent.width - root.badgeSlot
-                    json: root.cfg["launch.env"] || "{}"
-                    keyPlaceholder: "VAR_NAME"
-                    valuePlaceholder: "value"
-                    addLabel: qsTr("Add variable")
-                    gameModel: root.gameModel
-                    onChanged: (j) => root.update("launch.env", j)
-                }
-                ResetBadge {
-                    anchors.top: parent.top
-                    anchors.topMargin: 8
-                    fieldKey: "launch.env"
+            ToggleRow { fieldKey: "system.gamemode"; toggleDescription: qsTr("Feral GameMode (gamemoderun)") }
+
+            SettingsRow {
+                settingId: "system.cpu_limit"
+                label: SettingLabels.label("system.cpu_limit")
+                description: qsTr("0 = no limit")
+                width: parent.width
+                contentRightMargin: 74
+                Row {
+                    spacing: 12
+                    M3SpinBox {
+                        anchors.verticalCenter: parent.verticalCenter
+                        from: 0
+                        to: root.gameModel ? Math.max(1, root.gameModel.cpuCoreCount()) : 1
+                        stepSize: 1
+                        value: root.cfg["system.cpu_limit"] || 0
+                        zeroPlaceholder: "—"
+                        onMoved: (val) => root.update("system.cpu_limit", val)
+                    }
+                    ResetBadge {
+                        anchors.verticalCenter: parent.verticalCenter
+                        fieldKey: "system.cpu_limit"
+                    }
                 }
             }
         }
@@ -486,6 +510,30 @@ Item {
         }
 
         SettingsSection {
+            label: SettingLabels.groupTitle("audio")
+            icon: "volume_up"
+            width: parent.width
+
+            ToggleRow { fieldKey: "system.pulse_latency" }
+        }
+
+        SettingsSection {
+            label: SettingLabels.groupTitle("power")
+            icon: "power_settings_new"
+            width: parent.width
+
+            ToggleRow { fieldKey: "system.prevent_sleep"; toggleDescription: qsTr("inhibit screensaver and sleep") }
+        }
+
+        SettingsSection {
+            label: SettingLabels.groupTitle("discord")
+            icon: "local_activity"
+            width: parent.width
+
+            ToggleRow { fieldKey: "system.discord_rpc"; toggleDescription: qsTr("show the game on your Discord profile while it runs") }
+        }
+
+        SettingsSection {
             label: SettingLabels.groupTitle("gamescope")
             icon: "monitor"
             width: parent.width
@@ -496,6 +544,22 @@ Item {
                 width: parent.width
                 spacing: 12
                 visible: root.cfg["graphics.gamescope.enabled"] === true
+
+                Row {
+                    width: parent.width
+                    spacing: 12
+
+                    DimensionField { fieldKey: "graphics.gamescope.width"; placeholder: qsTr("native") }
+                    DimensionField { fieldKey: "graphics.gamescope.height"; placeholder: qsTr("native") }
+                }
+
+                Row {
+                    width: parent.width
+                    spacing: 12
+
+                    DimensionField { fieldKey: "graphics.gamescope.game_width"; placeholder: qsTr("output") }
+                    DimensionField { fieldKey: "graphics.gamescope.game_height"; placeholder: qsTr("output") }
+                }
 
                 ToggleRow { fieldKey: "graphics.gamescope.fullscreen" }
                 ToggleRow { fieldKey: "graphics.gamescope.borderless" }
@@ -595,59 +659,32 @@ Item {
         }
 
         SettingsSection {
-            label: SettingLabels.groupTitle("performance")
-            icon: "speed"
+            label: SettingLabels.groupTitle("environment")
+            icon: "tune"
             width: parent.width
+            action: SteamEnvCopyButton {
+                blocked: !root.defaults
+                envAsShell: () => root.defaults.envAsShell()
+            }
 
-            ToggleRow { fieldKey: "system.gamemode"; toggleDescription: qsTr("Feral GameMode (gamemoderun)") }
-
-            SettingsRow {
-                settingId: "system.cpu_limit"
-                label: SettingLabels.label("system.cpu_limit")
-                description: qsTr("0 = no limit")
-                width: parent.width
-                contentRightMargin: 74
-                Row {
-                    spacing: 12
-                    M3SpinBox {
-                        anchors.verticalCenter: parent.verticalCenter
-                        from: 0
-                        to: root.gameModel ? Math.max(1, root.gameModel.cpuCoreCount()) : 1
-                        stepSize: 1
-                        value: root.cfg["system.cpu_limit"] || 0
-                        zeroPlaceholder: "—"
-                        onMoved: (val) => root.update("system.cpu_limit", val)
-                    }
-                    ResetBadge {
-                        anchors.verticalCenter: parent.verticalCenter
-                        fieldKey: "system.cpu_limit"
-                    }
+            FieldRow {
+                settingId: "launch.env"
+                KeyValueTable {
+                    id: envKvt
+                    width: parent.width - root.badgeSlot
+                    json: root.cfg["launch.env"] || "{}"
+                    keyPlaceholder: "VAR_NAME"
+                    valuePlaceholder: "value"
+                    addLabel: qsTr("Add variable")
+                    gameModel: root.gameModel
+                    onChanged: (j) => root.update("launch.env", j)
+                }
+                ResetBadge {
+                    anchors.top: parent.top
+                    anchors.topMargin: 8
+                    fieldKey: "launch.env"
                 }
             }
-        }
-
-        SettingsSection {
-            label: SettingLabels.groupTitle("audio")
-            icon: "volume_up"
-            width: parent.width
-
-            ToggleRow { fieldKey: "system.pulse_latency" }
-        }
-
-        SettingsSection {
-            label: SettingLabels.groupTitle("power")
-            icon: "power_settings_new"
-            width: parent.width
-
-            ToggleRow { fieldKey: "system.prevent_sleep"; toggleDescription: qsTr("inhibit screensaver and sleep") }
-        }
-
-        SettingsSection {
-            label: SettingLabels.groupTitle("discord")
-            icon: "local_activity"
-            width: parent.width
-
-            ToggleRow { fieldKey: "system.discord_rpc"; toggleDescription: qsTr("show the game on your Discord profile while it runs") }
         }
 
         SettingsSection {

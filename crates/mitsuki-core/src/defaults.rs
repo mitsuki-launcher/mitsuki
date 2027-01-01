@@ -221,10 +221,16 @@ macro_rules! with_default_fields {
             "wine.dll_overrides" => map, dll_overrides, wine.dll_overrides,
 
             "launch.command_prefix" => str, launch, launch.command_prefix,
-            "launch.env" => map, environment, launch.env,
+
+            "system.gamemode" => bool, performance, system.gamemode,
+            "system.cpu_limit" => int, performance, system.cpu_limit,
 
             "graphics.mangohud" => bool, graphics, graphics.mangohud,
             "graphics.gpu" => str, graphics, graphics.gpu,
+
+            "system.pulse_latency" => bool, audio, system.pulse_latency,
+            "system.prevent_sleep" => bool, power, system.prevent_sleep,
+            "system.discord_rpc" => bool, discord, system.discord_rpc,
 
             "graphics.gamescope.enabled" => bool, gamescope, graphics.gamescope.enabled,
             "graphics.gamescope.width" => int, gamescope, graphics.gamescope.width,
@@ -240,11 +246,7 @@ macro_rules! with_default_fields {
             "graphics.gamescope.filter" => str, gamescope, graphics.gamescope.filter,
             "graphics.gamescope.fsr_sharpness" => int, gamescope, graphics.gamescope.fsr_sharpness,
 
-            "system.gamemode" => bool, performance, system.gamemode,
-            "system.cpu_limit" => int, performance, system.cpu_limit,
-            "system.pulse_latency" => bool, audio, system.pulse_latency,
-            "system.prevent_sleep" => bool, power, system.prevent_sleep,
-            "system.discord_rpc" => bool, discord, system.discord_rpc,
+            "launch.env" => map, environment, launch.env,
 
             "meta.showcase_frame" => json, showcase, metadata.showcase_frame,
         }
