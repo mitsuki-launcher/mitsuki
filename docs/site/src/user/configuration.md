@@ -208,7 +208,6 @@ dxvk_nvapi = false
 battleye = false
 
 [launch.env]
-PROTON_USE_NTSYNC = "1"
 ENABLE_VKSUMI = "1"
 VKMIRU = "1"
 OBS_VKCAPTURE = "1"

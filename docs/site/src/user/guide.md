@@ -242,6 +242,16 @@ If a runner already has its own `user_settings.py`, mitsuki leaves it alone and 
 
 **Misc**
 
+\- **NTSync**: sets `PROTON_USE_NTSYNC` and `PROTON_NO_NTSYNC`. Proton only.
+
+\- **BattlEye**: sets `PROTON_BATTLEYE_RUNTIME` to Steam's BattlEye runtime folder. Proton only.
+
+\- **EasyAntiCheat**: sets `PROTON_EAC_RUNTIME` to Steam's EasyAntiCheat runtime folder. Proton only.
+
+\- **FSR**: adds `WINE_FULLSCREEN_FSR=1`.
+
+\- **OptiScaler**: adds `PROTON_USE_OPTISCALER=1`. Proton only.
+
 \- **Display**: DPI Scaling with a DPI slider.
 
 \- **Drivers**: the wine Audio Driver (Default, PulseAudio, or ALSA).
@@ -762,7 +772,7 @@ Several ways:
 
 \- **Epic Games / GOG**: Right click on the game in the library and select "Manage -> Check for updates". Or you can enable the toggles that check for updates on game launch.
 
-\- **Amazon Games**: Right click on the game in the library and select "Manage -> Check for updates". There's no on-launch toggle for Amazon Games.
+\- **Amazon Games**: Right click on the game in the library and select "Manage -> Check for updates".
 
 \- **Gacha**: Gachas are *always* checked on launch. 
 
