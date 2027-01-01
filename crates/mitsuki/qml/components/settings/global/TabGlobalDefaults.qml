@@ -115,6 +115,13 @@ Item {
         }
     }
 
+    component ProtonToggleRow: ToggleRow {
+        toggleDescription: !root.isProtonWine
+            ? qsTr("Only applied when the default Wine version is Proton")
+            : ""
+        toggleEnabled: root.isProtonWine
+    }
+
     component DimensionField: FieldRow {
         id: dimensionField
         property string fieldKey: ""
@@ -257,13 +264,7 @@ Item {
             icon: "sync"
             width: parent.width
 
-            ToggleRow {
-                fieldKey: "wine.ntsync"
-                toggleDescription: !root.isProtonWine
-                    ? qsTr("Only applied when the default Wine version is Proton")
-                    : ""
-                toggleEnabled: root.isProtonWine
-            }
+            ProtonToggleRow { fieldKey: "wine.ntsync" }
         }
 
         SettingsSection {
@@ -289,6 +290,7 @@ Item {
             ToggleRow { fieldKey: "wine.battleye" }
             ToggleRow { fieldKey: "wine.easyanticheat" }
             ToggleRow { fieldKey: "wine.fsr"; toggleDescription: "AMD FidelityFX Super Resolution" }
+            ProtonToggleRow { fieldKey: "wine.optiscaler" }
         }
 
         SettingsSection {

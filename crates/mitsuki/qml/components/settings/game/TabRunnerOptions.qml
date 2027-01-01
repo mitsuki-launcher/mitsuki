@@ -278,6 +278,13 @@ Item {
                         checked: root.config["wine.fsr"] === true
                         onToggled: (val) => root.updateField("wine.fsr", val)
                     }
+
+                    LabeledSwitch {
+                        label: "OptiScaler"
+                        enabled: root.isProtonWine
+                        checked: root.config["wine.optiscaler"] === true
+                        onToggled: (val) => root.updateField("wine.optiscaler", val)
+                    }
                 }
             }
 

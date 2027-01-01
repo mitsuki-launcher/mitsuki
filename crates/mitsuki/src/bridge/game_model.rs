@@ -1117,6 +1117,7 @@ game_fields! {
     "wine.dxvk_nvapi" => bool, wine.dxvk_nvapi,
     "wine.dxvk_nvapi_version" => str, wine.dxvk_nvapi_version,
     "wine.fsr" => bool, wine.fsr,
+    "wine.optiscaler" => bool, wine.optiscaler,
     "wine.battleye" => bool, wine.battleye,
     "wine.easyanticheat" => bool, wine.easyanticheat,
     "wine.dpi_scaling" => bool, wine.dpi_scaling,

@@ -56,6 +56,8 @@ pub struct WineDefaults {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fsr: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub optiscaler: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub battleye: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub easyanticheat: Option<bool>,
@@ -214,6 +216,7 @@ macro_rules! with_default_fields {
             "wine.battleye" => bool, compatibility, wine.battleye,
             "wine.easyanticheat" => bool, compatibility, wine.easyanticheat,
             "wine.fsr" => bool, compatibility, wine.fsr,
+            "wine.optiscaler" => bool, compatibility, wine.optiscaler,
             "wine.dpi_scaling" => bool, display, wine.dpi_scaling,
             "wine.dpi" => int, display, wine.dpi,
             "wine.audio_driver" => str, drivers, wine.audio_driver,

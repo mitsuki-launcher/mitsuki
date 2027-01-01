@@ -20,6 +20,7 @@ QtObject {
         case "wine.battleye":                      return "BattlEye"
         case "wine.easyanticheat":                 return "EasyAntiCheat"
         case "wine.fsr":                           return "FSR"
+        case "wine.optiscaler":                    return "OptiScaler"
         case "wine.dpi_scaling":                   return qsTr("DPI Scaling")
         case "wine.dpi":                           return qsTr("DPI")
         case "wine.audio_driver":                  return qsTr("Audio Driver")

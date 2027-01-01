@@ -119,6 +119,9 @@ pub fn build_env(game: &Game, variant: WineVariant, wine_exe: &Path, purpose: En
         {
             env.insert("PROTON_EAC_RUNTIME".to_string(), dir);
         }
+        if game.wine.optiscaler {
+            env.insert("PROTON_USE_OPTISCALER".to_string(), "1".to_string());
+        }
     }
 
     if game.wine.fsr {
