@@ -1,0 +1,32 @@
+#include <QtCore/QString>
+#include <QtGui/QFont>
+#include <QtGui/QGuiApplication>
+
+static QFont g_default_font;
+static bool g_default_captured = false;
+
+extern "C" void mitsuki_capture_default_font() {
+    if (!g_default_captured) {
+        g_default_font = QGuiApplication::font();
+        g_default_captured = true;
+    }
+}
+
+extern "C" void mitsuki_set_app_font_weight(int weight) {
+    mitsuki_capture_default_font();
+    g_default_font.setWeight(static_cast<QFont::Weight>(qBound(1, weight, 1000)));
+    QGuiApplication::setFont(g_default_font);
+}
+
+extern "C" void mitsuki_set_app_font(const char* family) {
+    if (!g_default_captured) {
+        mitsuki_capture_default_font();
+    }
+    if (!family || family[0] == '\0') {
+        QGuiApplication::setFont(g_default_font);
+        return;
+    }
+    QFont f = g_default_font;
+    f.setFamily(QString::fromUtf8(family));
+    QGuiApplication::setFont(f);
+}

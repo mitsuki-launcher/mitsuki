@@ -1,0 +1,4 @@
+module mitsuki
+singleton OverlayStack 1.0 ../../../../qml/components/singletons/OverlayStack.qml
+singleton ScrollStick 1.0 ../../../../qml/components/singletons/ScrollStick.qml
+FocusTrap 1.0 ../../../../qml/components/dialogs/FocusTrap.qml

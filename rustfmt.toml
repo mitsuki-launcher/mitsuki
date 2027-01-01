@@ -1,0 +1,5 @@
+max_width = 120
+use_small_heuristics = "Max"
+chain_width = 80
+struct_lit_width = 40
+struct_variant_width = 0

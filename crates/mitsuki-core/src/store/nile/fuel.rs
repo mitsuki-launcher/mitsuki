@@ -1,0 +1,64 @@
+use crate::library::LaunchConfig;
+use anyhow::{Result, anyhow};
+use serde::Deserialize;
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct Fuel {
+    pub main: Main,
+    #[serde(default)]
+    pub post_install: Vec<PostInstall>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct Main {
+    pub command: String,
+    #[serde(default)]
+    pub args: Vec<String>,
+    #[serde(default)]
+    pub working_subdir_override: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct PostInstall {
+    pub command: String,
+}
+
+fn from_windows_path(raw: &str) -> PathBuf {
+    PathBuf::from(raw.replace('\\', "/"))
+}
+
+impl Fuel {
+    pub fn exe(&self, install_root: &Path) -> PathBuf {
+        install_root.join(from_windows_path(&self.main.command))
+    }
+
+    pub fn working_dir_override(&self, install_root: &Path) -> Option<PathBuf> {
+        let sub = self.main.working_subdir_override.as_deref()?;
+        (!sub.is_empty()).then(|| install_root.join(from_windows_path(sub)))
+    }
+
+    pub fn launch_config(self, install_root: &Path) -> LaunchConfig {
+        LaunchConfig {
+            working_dir: self
+                .working_dir_override(install_root)
+                .map(|p| p.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+            args: self.main.args,
+            ..LaunchConfig::default()
+        }
+    }
+}
+
+pub fn path_in(install_root: &Path) -> PathBuf {
+    install_root.join("fuel.json")
+}
+
+pub fn load(install_root: &Path) -> Result<Fuel> {
+    let path = path_in(install_root);
+    let raw = fs_err::read_to_string(&path)?;
+    json5::from_str(&raw).map_err(|e| anyhow!("parse {}: {}", path.display(), e))
+}
